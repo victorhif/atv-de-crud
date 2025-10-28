@@ -1,0 +1,94 @@
+{% extends 'filmes/base.html' %}
+
+{% block title %}Catálogo de Filmes{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col">
+        <h1 class="display-4">🎬 Catálogo de Filmes</h1>
+        <p class="lead">Explore nossa coleção de filmes incríveis</p>
+    </div>
+    <div class="col-auto">
+        <a href="{% url 'filme_novo' %}" class="btn btn-primary btn-lg">
+            ➕ Adicionar Novo Filme
+        </a>
+    </div>
+</div>
+
+{% if filmes %}
+<div class="row">
+    {% for filme in filmes %}
+    <div class="col-md-6 col-lg-3 mb-4">
+        <div class="card filme-card shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">{{ filme.titulo }}</h5>
+                <h6 class="card-subtitle mb-2 text-muted">{{ filme.diretor }}</h6>
+                
+                <div class="mb-2">
+                    <span class="badge bg-primary genero-badge">{{ filme.get_genero_display }}</span>
+                    <span class="badge bg-secondary genero-badge">{{ filme.ano_lancamento }}</span>
+                </div>
+                
+                <p class="card-text small text-muted">
+                    {% if filme.sinopse %}
+                        {% if filme.sinopse|length > 100 %}
+                            {{ filme.sinopse|slice:100 }}...
+                        {% else %}
+                            {{ filme.sinopse }}
+                        {% endif %}
+                    {% else %}
+                        <em>Sem sinopse cadastrada</em>
+                    {% endif %}
+                </p>
+                
+                <div class="d-flex justify-content-between align-items-center">
+                    <small class="text-muted">{{ filme.duracao }} min</small>
+                    <div>
+                        <a href="{% url 'filme_detalhe' filme.pk %}" class="btn btn-sm btn-outline-primary">Ver</a>
+                        <a href="{% url 'filme_editar' filme.pk %}" class="btn btn-sm btn-outline-secondary">Editar</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+{% if is_paginated %}
+<nav aria-label="Page navigation">
+    <ul class="pagination justify-content-center">
+        {% if page_obj.has_previous %}
+            <li class="page-item">
+                <a class="page-link" href="?page={{ page_obj.previous_page_number }}">Anterior</a>
+            </li>
+        {% endif %}
+        
+        {% for num in page_obj.paginator.page_range %}
+            {% if page_obj.number == num %}
+                <li class="page-item active">
+                    <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+                </li>
+            {% else %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+                </li>
+            {% endif %}
+        {% endfor %}
+        
+        {% if page_obj.has_next %}
+            <li class="page-item">
+                <a class="page-link" href="?page={{ page_obj.next_page_number }}">Próxima</a>
+            </li>
+        {% endif %}
+    </ul>
+</nav>
+{% endif %}
+
+{% else %}
+<div class="text-center py-5">
+    <h3>Nenhum filme cadastrado ainda.</h3>
+    <p class="text-muted">Seja o primeiro a adicionar um filme ao catálogo!</p>
+    <a href="{% url 'filme_novo' %}" class="btn btn-primary btn-lg">Adicionar Primeiro Filme</a>
+</div>
+{% endif %}
+{% endblock %}

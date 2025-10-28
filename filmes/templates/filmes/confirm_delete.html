@@ -1,0 +1,47 @@
+{% extends 'filmes/base.html' %}
+
+{% block title %}Excluir {{ filme.titulo }}{% endblock %}
+
+{% block content %}
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{% url 'filme_lista' %}">Filmes</a></li>
+        <li class="breadcrumb-item"><a href="{% url 'filme_detalhe' filme.pk %}">{{ filme.titulo }}</a></li>
+        <li class="breadcrumb-item active">Excluir</li>
+    </ol>
+</nav>
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card border-danger">
+            <div class="card-header bg-danger text-white">
+                <h3 class="card-title mb-0">⚠️ Confirmar Exclusão</h3>
+            </div>
+            <div class="card-body text-center">
+                <div class="alert alert-warning">
+                    <h5>Você tem certeza que deseja excluir o filme?</h5>
+                    <p class="mb-0"><strong>"{{ filme.titulo }}" ({{ filme.ano_lancamento }})</strong></p>
+                </div>
+                
+                <div class="card mb-3">
+                    <div class="card-body text-start">
+                        <p><strong>Diretor:</strong> {{ filme.diretor }}</p>
+                        <p><strong>Gênero:</strong> {{ filme.get_genero_display }}</p>
+                        <p><strong>Duração:</strong> {{ filme.duracao }} minutos</p>
+                    </div>
+                </div>
+                
+                <p class="text-muted">Esta ação não pode ser desfeita.</p>
+                
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="d-flex justify-content-center gap-2">
+                        <a href="{% url 'filme_detalhe' filme.pk %}" class="btn btn-secondary">Cancelar</a>
+                        <button type="submit" class="btn btn-danger">Sim, Excluir Filme</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

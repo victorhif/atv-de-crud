@@ -1,0 +1,66 @@
+{% extends 'filmes/base.html' %}
+
+{% block title %}{{ filme.titulo }}{% endblock %}
+
+{% block content %}
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{% url 'filme_lista' %}">Filmes</a></li>
+        <li class="breadcrumb-item active">{{ filme.titulo }}</li>
+    </ol>
+</nav>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title mb-0">{{ filme.titulo }}</h2>
+            </div>
+            <div class="card-body">
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <strong>Diretor:</strong> {{ filme.diretor }}
+                    </div>
+                    <div class="col-md-6">
+                        <strong>Ano de Lançamento:</strong> {{ filme.ano_lancamento }}
+                    </div>
+                </div>
+                
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <strong>Gênero:</strong> 
+                        <span class="badge bg-primary">{{ filme.get_genero_display }}</span>
+                    </div>
+                    <div class="col-md-6">
+                        <strong>Duração:</strong> {{ filme.duracao }} minutos
+                    </div>
+                </div>
+                
+                <div class="mb-3">
+                    <strong>Sinopse:</strong>
+                    <p class="mt-2">{{ filme.sinopse|linebreaksbr }}</p>
+                </div>
+                
+                <div class="text-muted small">
+                    <strong>Cadastrado em:</strong> {{ filme.data_cadastro|date:"d/m/Y H:i" }}
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="card-title mb-0">Ações</h5>
+            </div>
+            <div class="card-body">
+                <div class="d-grid gap-2">
+                    <a href="{% url 'filme_editar' filme.pk %}" class="btn btn-warning">✏️ Editar Filme</a>
+                    <a href="{% url 'filme_deletar' filme.pk %}" class="btn btn-danger">🗑️ Excluir Filme</a>
+                    <a href="{% url 'filme_lista' %}" class="btn btn-secondary">← Voltar para Lista</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
