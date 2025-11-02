@@ -28,6 +28,12 @@ Este projeto implementa um CRUD completo (Create, Read, Update, Delete) para ger
 | `/filme/<int:pk>/editar/` | `FilmeUpdateView` | Editar filme existente | `form.html` |
 | `/filme/<int:pk>/deletar/` | `FilmeDeleteView` | Excluir filme | `confirm_delete.html` |
 
+## Prints das telas
+<img width="1599" height="633" alt="Captura de tela 2025-11-02 154151" src="https://github.com/user-attachments/assets/0efdbb5b-df9b-471e-805f-14c1f69efbc1" />
+<img width="1599" height="759" alt="Captura de tela 2025-11-02 154206" src="https://github.com/user-attachments/assets/2dfc563f-36c5-4471-8a64-061afb18378c" />
+<img width="1599" height="669" alt="Captura de tela 2025-11-02 154226" src="https://github.com/user-attachments/assets/0839a7c2-753c-476f-967e-98c3534c4082" />
+<img width="1599" height="564" alt="Captura de tela 2025-11-02 154240" src="https://github.com/user-attachments/assets/604aca8d-9f91-4064-b41c-85d92d03310f" />
+
 ## 🎯 Modelo de Dados
 
 O model `Filme` contém os seguintes campos:
